@@ -18,6 +18,7 @@ if mode() == "load" then
   setenv("NetCDF_FORTRAN_ROOT", os.getenv("netcdf_fortran_ROOT"))
   setenv("NETCDF_C_ROOT", os.getenv("netcdf_c_ROOT"))
   setenv("NETCDF_FORTRAN_ROOT", os.getenv("netcdf_fortran_ROOT"))
+  setenv("MPI_WRAPPERS", "cray_pe")
 end
 if mode() == "unload" then
   unsetenv("PNETCDF")
@@ -25,11 +26,6 @@ if mode() == "unload" then
   unsetenv("NetCDF_FORTRAN_ROOT")
   unsetenv("NETCDF_C_ROOT")
   unsetenv("NETCDF_FORTRAN_ROOT")
+  unsetenv("MPI_WRAPPERS")
 end
 
-setenv("I_MPI_CC", "icx")
-setenv("I_MPI_CXX", "icpx")
-setenv("I_MPI_FC", "ifx")
-setenv("CC","cc")
-setenv("CXX","CC")
-setenv("FC","ftn")

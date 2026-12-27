@@ -12,16 +12,13 @@ load("cmake/3.31.8")
 load("parallel-netcdf/1.12.3")
 load("parallelio/2.6.2")
 
-setenv("CMAKE_C_COMPILER", "mpiicx")
-setenv("CMAKE_CXX_COMPILER", "mpiicpx")
-setenv("CMAKE_Fortran_COMPILER", "mpiifx")
-
 if mode() == "load" then
   setenv("PNETCDF", os.getenv("parallel_netcdf_ROOT"))
   setenv("NetCDF_C_ROOT", os.getenv("netcdf_c_ROOT"))
   setenv("NetCDF_FORTRAN_ROOT", os.getenv("netcdf_fortran_ROOT"))
   setenv("NETCDF_C_ROOT", os.getenv("netcdf_c_ROOT"))
   setenv("NETCDF_FORTRAN_ROOT", os.getenv("netcdf_fortran_ROOT"))
+  setenv("MPI_WRAPPERS", "intel_mpi")
 end
 if mode() == "unload" then
   unsetenv("PNETCDF")
@@ -29,4 +26,5 @@ if mode() == "unload" then
   unsetenv("NetCDF_FORTRAN_ROOT")
   unsetenv("NETCDF_C_ROOT")
   unsetenv("NETCDF_FORTRAN_ROOT")
+  unsetenv("MPI_WRAPPERS")
 end
