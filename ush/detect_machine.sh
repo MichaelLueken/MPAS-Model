@@ -74,7 +74,7 @@ if [[ "${MACHINE}" == "UNKNOWN" ]]; then
   elif [[ -d /glade/derecho ]]; then
     # We are on Derecho
     MACHINE=derecho
-  elif [[ -d /work ]]; then
+  elif [[ -d /work3 ]]; then
     # We are on MSU Orion or Hercules
     if [[ -d /apps/etc ]]; then
       # We are on Hercules
@@ -88,6 +88,9 @@ if [[ "${MACHINE}" == "UNKNOWN" ]]; then
   elif [[ -d /gpfs/f6 && -d /ncrc ]]; then
     # We are on GAEA C6
     MACHINE=gaeac6
+  elif [[ -d /gpfs/f7 && -d /ncrc ]]; then
+    # We are on GAEA C7
+    MACHINE=gaeac7
   #elif [[ -d /data/prod ]]; then
   #  # We are on SSEC's S4
   #  MACHINE=s4
