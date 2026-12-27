@@ -13,5 +13,5 @@ source "${wushdir}/detect_machine.sh"
 
 module purge
 module use "${wushdir}/..modulefiles"
-module load "mpas/${MACHINE}"
+module load "mpas/${MACHINE}.intel"
 module list

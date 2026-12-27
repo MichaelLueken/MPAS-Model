@@ -19,6 +19,7 @@ if mode() == "load" then
   setenv("NetCDF_FORTRAN_ROOT", os.getenv("netcdf_fortran_ROOT"))
   setenv("NETCDF_C_ROOT", os.getenv("netcdf_c_ROOT"))
   setenv("NETCDF_FORTRAN_ROOT", os.getenv("netcdf_fortran_ROOT"))
+  setenv("MPI_WRAPPERS", "intel_mpi")
 end
 if mode() == "unload" then
   unsetenv("PNETCDF")
@@ -26,8 +27,5 @@ if mode() == "unload" then
   unsetenv("NetCDF_FORTRAN_ROOT")
   unsetenv("NETCDF_C_ROOT")
   unsetenv("NETCDF_FORTRAN_ROOT")
+  unsetenv("MPI_WRAPPERS")
 end
-
-setenv("CMAKE_C_COMPILER", "mpiicx")
-setenv("CMAKE_CXX_COMPILER", "mpiicpx")
-setenv("CMAKE_Fortran_COMPILER", "mpiifx")
