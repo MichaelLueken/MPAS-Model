@@ -12,6 +12,6 @@ wushdir="$( cd "$( dirname "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )"
 source "${wushdir}/detect_machine.sh"
 
 module purge
-module use "${wushdir}/..modulefiles"
+module use "${wushdir}/../modulefiles"
 module load "mpas/${MACHINE}.intel"
 module list
