@@ -513,9 +513,7 @@ intel-llvm-mpi:   # BUILDTARGET Intel LLVM compiler suite with Intel MPI library
 	"LAPACK_LIBS = $(if $(filter true,$(STOCHASTIC_PHYSICS)),-lmkl_intel_lp64 -lmkl_core -lmkl_sequential)" \
 	"CPPFLAGS = $(MODEL_FORMULATION) -D_MPI" )
 
-# Intel oneAPI compilers (ifx, icx, icpx) with spack-stack-2.1.1+
-# Requires oneAPI 2025 or newer (classic ifort is not used).
-#
+# Intel oneAPI compilers (ifx, icx, icpx) with spack-stack; classic ifort is not supported
 # MPI_WRAPPERS selects the MPI compiler wrappers. It is set by the machine
 # modulefile (modulefiles/mpas/<machine>.intel.lua) and can also be given on
 # the command line, e.g. "make intel-oneapi MPI_WRAPPERS=mpich":
@@ -547,7 +545,7 @@ ifneq ($(filter intel-oneapi,$(MAKECMDGOALS)),)
   endif
 endif
 
-intel-oneapi:   # BUILDTARGET Intel oneAPI compilers (ifx, icx, icpx), MPI wrappers set by MPI_WRAPPERS
+intel-oneapi:   # BUILDTARGET Intel oneAPI compilers (ifx, icx, icpx) with spack-stack, MPI wrappers set by MPI_WRAPPERS
 	( $(MAKE) all \
 	"FC_PARALLEL = $(SS_FC_PARALLEL)" \
 	"CC_PARALLEL = $(SS_CC_PARALLEL)" \
@@ -556,11 +554,11 @@ intel-oneapi:   # BUILDTARGET Intel oneAPI compilers (ifx, icx, icpx), MPI wrapp
 	"CC_SERIAL = $(SS_CC_SERIAL)" \
 	"CXX_SERIAL = $(SS_CXX_SERIAL)" \
 	"FFLAGS_PROMOTION = -real-size 64" \
-	"FFLAGS_OPT = -O3 -convert big_endian -free -align array64byte" \
+	"FFLAGS_OPT = -O3 -convert big_endian -free -align array64byte -Qoption,fpp,-macro_expand=vc" \
 	"CFLAGS_OPT = -O3" \
 	"CXXFLAGS_OPT = -O3" \
 	"LDFLAGS_OPT = -O3" \
-	"FFLAGS_DEBUG = -g -convert big_endian -free -CU -CB -check all -fpe0 -traceback" \
+	"FFLAGS_DEBUG = -g -convert big_endian -free -check bounds,pointers,arg_temp_created,format,shape,contiguous -fpe0 -traceback -Qoption,fpp,-macro_expand=vc" \
 	"CFLAGS_DEBUG = -g -traceback" \
 	"CXXFLAGS_DEBUG = -g -traceback" \
 	"LDFLAGS_DEBUG = -g -traceback" \
@@ -573,7 +571,6 @@ intel-oneapi:   # BUILDTARGET Intel oneAPI compilers (ifx, icx, icpx), MPI wrapp
 	"USE_PAPI = $(USE_PAPI)" \
 	"OPENMP = $(OPENMP)" \
 	"LAPACK_LIBS = $(if $(filter true,$(STOCHASTIC_PHYSICS)),-lmkl_intel_lp64 -lmkl_core -lmkl_sequential)" \
-	"GEN_F90 = true" \
 	"CPPFLAGS = $(MODEL_FORMULATION) -D_MPI" )
 
 gfortran:   # BUILDTARGET GNU Fortran, C, and C++ compilers

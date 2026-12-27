@@ -85,9 +85,3 @@ testing_and_setup/ufs-community/data/tables/
 # make_ics test namelists (testing_and_setup/ufs-community/ics) are source files
 !testing_and_setup/ufs-community/ics/case_files/**/namelist.init_atmosphere
 !testing_and_setup/ufs-community/ics/case_files/**/streams.init_atmosphere
-
-# artifacts from GEN_F90=true
-src/external/esmf_time_f90/*f90
-src/core_atmosphere/utils/*f90
-src/core_atmosphere/diagnostics/*f90
-src/core_atmosphere/chemistry/*f90
